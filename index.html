@@ -742,6 +742,43 @@
     font-size: 0.7rem; font-weight: 600;
   }
 
+  /* Project thumbnails + action buttons */
+  .pcard-thumb {
+    position: relative;
+    width: 100%; height: 150px;
+    border-radius: 14px;
+    margin-bottom: 1.25rem;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.75rem;
+    overflow: hidden;
+  }
+  .pcard-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .pcard-thumb .status-pill {
+    position: absolute; top: 0.7rem; right: 0.7rem;
+    display: inline-flex; align-items: center; gap: 0.35rem;
+    padding: 0.22rem 0.7rem; border-radius: 50px;
+    font-size: 0.68rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.06em;
+    backdrop-filter: blur(6px);
+  }
+  .status-pill.completed { background: rgba(220,252,231,0.95); color: #15803d; }
+  .status-pill.in-dev { background: rgba(254,243,199,0.95); color: #b45309; }
+
+  .pcard-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.1rem; }
+  .pcard-btn {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    padding: 0.45rem 0.95rem;
+    border-radius: 50px;
+    font-size: 0.75rem; font-weight: 600;
+    text-decoration: none;
+    border: 1px solid var(--gray-200);
+    color: var(--gray-700);
+    transition: var(--transition);
+  }
+  .pcard-btn:hover { background: var(--gray-100); }
+  .pcard-btn.primary { background: var(--accent); color: #fff !important; border-color: var(--accent); }
+  .pcard-btn.primary:hover { background: var(--blue-700); }
+
   /* ── CONTACT ── */
   #contact { background: var(--off-white); }
 
@@ -1324,52 +1361,45 @@
     <div class="projects-grid">
       <div class="pcard">
         <div class="pcard-glow" style="background:radial-gradient(circle,#22c55e,transparent)"></div>
-        <div class="pcard-header">
-          <div class="pcard-icon" style="background:#dcfce7">🛒</div>
-          <div class="live-badge">✅ Live</div>
+        <div class="pcard-thumb" style="background:linear-gradient(135deg,#22c55e,#0ea5e9)">
+          🛒
+          <span class="status-pill completed">✅ Completed</span>
         </div>
-        <h3>FreshMart Grocery Mall</h3>
-        <p>A multi-branch grocery e-commerce platform with live product sync via Firebase Firestore, a shopping cart with WhatsApp-based checkout, an admin dashboard for managing branches/products/orders, and a customer review system with dark/light theme support.</p>
+        <h3>Grocery Mall Website</h3>
+        <p>A multi-branch grocery e-commerce platform for a local supermarket client — product catalog, cart, WhatsApp-based ordering, store pickup/delivery toggle, live GPS order tracking with proof-of-delivery, and separate admin, supplier, and delivery-partner portals for full operations management.</p>
         <div class="pcard-footer">
           <div class="pcard-tech">
+            <span class="tech-chip">HTML/CSS</span>
             <span class="tech-chip">JavaScript</span>
             <span class="tech-chip">Firebase</span>
             <span class="tech-chip">Firestore</span>
-            <span class="tech-chip">HTML/CSS</span>
+          </div>
+          <div class="pcard-actions">
+            <a href="https://bhosaleyash-it.github.io/FreshMart-grocery-mall-website/" class="pcard-btn primary" target="_blank"><i class="fa fa-arrow-up-right-from-square"></i> Live Demo</a>
+            <a href="https://github.com/bhosaleyash-it" class="pcard-btn" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+            <a href="#" class="pcard-btn"><i class="fa fa-book-open"></i> Read More</a>
           </div>
         </div>
       </div>
 
       <div class="pcard">
-        <div class="pcard-glow" style="background:radial-gradient(circle,#fbbf24,transparent)"></div>
-        <div class="pcard-header">
-          <div class="pcard-icon" style="background:#fef9c3">🐍</div>
-          <div class="cs-badge">⏳ Coming Soon</div>
+        <div class="pcard-glow" style="background:radial-gradient(circle,#2563eb,transparent)"></div>
+        <div class="pcard-thumb" style="background:linear-gradient(135deg,#2563eb,#60a5fa)">
+          🌐
+          <span class="status-pill completed">✅ Completed</span>
         </div>
-        <h3>Python Beginner Projects</h3>
-        <p>Foundational Python programs including calculators, basic automation scripts, and data manipulation utilities using Python's built-in libraries.</p>
-        <div class="pcard-footer">
-          <div class="pcard-tech">
-            <span class="tech-chip">Python</span>
-            <span class="tech-chip">CLI</span>
-            <span class="tech-chip">Automation</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="pcard">
-        <div class="pcard-glow" style="background:radial-gradient(circle,#818cf8,transparent)"></div>
-        <div class="pcard-header">
-          <div class="pcard-icon" style="background:#ede9fe">🌐</div>
-          <div class="cs-badge">⏳ Coming Soon</div>
-        </div>
-        <h3>Web Development Projects</h3>
-        <p>Responsive web pages and small web apps using HTML, CSS, and JavaScript — starting with static pages and moving towards dynamic interfaces.</p>
+        <h3>Portfolio Website</h3>
+        <p>This site — a single-file, framework-free portfolio built to showcase my projects, skills, and experience, with smooth scroll animations, dark-mode-friendly design, and a working contact form via EmailJS.</p>
         <div class="pcard-footer">
           <div class="pcard-tech">
             <span class="tech-chip">HTML</span>
             <span class="tech-chip">CSS</span>
             <span class="tech-chip">JavaScript</span>
+          </div>
+          <div class="pcard-actions">
+            <a href="#" class="pcard-btn primary" target="_blank"><i class="fa fa-arrow-up-right-from-square"></i> Live Demo</a>
+            <a href="https://github.com/bhosaleyash-it" class="pcard-btn" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+            <a href="#" class="pcard-btn"><i class="fa fa-book-open"></i> Read More</a>
           </div>
         </div>
       </div>
@@ -1596,7 +1626,7 @@
     });
   }, { threshold: 0.15 });
 
-  document.querySelectorAll('.fade-up, .skill-card, .timeline-item, .project-card').forEach(el => io.observe(el));
+  document.querySelectorAll('.fade-up, .skill-card, .timeline-item, .pcard').forEach(el => io.observe(el));
 
   // Stagger skill cards
   document.querySelectorAll('.skill-card').forEach((card, i) => {
@@ -1604,7 +1634,7 @@
   });
 
   // Stagger project cards
-  document.querySelectorAll('.project-card').forEach((card, i) => {
+  document.querySelectorAll('.pcard').forEach((card, i) => {
     card.style.transitionDelay = (i * 0.1) + 's';
   });
 
